@@ -69,3 +69,18 @@ spam protection can be enabled with environment variables.
 
 Counselling links can pre-select fields: `/book-counselling?country=georgia&programme=md`.
 # cerebellumeducation-
+
+## Updating saved Admin Panel content after a release
+
+Content saved in the Admin Panel takes priority over the built-in defaults. After deploying
+the December 2026 business details and SEO update, run once on the server:
+
+```bash
+npm run content:apply-details -- --dry   # preview
+npm run content:apply-details            # apply
+```
+
+It fills empty fields (email, address, map, social links, PAN, certificate photo), updates
+titles that still hold the old built-in text, and adds the new blog posts. It never overwrites
+anything typed in the Admin Panel, and is safe to run more than once.
+

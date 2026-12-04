@@ -23,6 +23,7 @@ type Row = {
   showNepalRules: string;
   faqs: unknown;
   seoTitle?: string;
+  headline?: string;
   seoDescription: string;
 };
 
@@ -42,6 +43,7 @@ export async function getProgrammes(): Promise<Programme[]> {
       icon: r.icon,
       // Content saved before this field existed falls back to the built-in title.
       seoTitle: r.seoTitle || getProgramme(r.slug)?.seoTitle || `${r.name} for Nepali Students`,
+      headline: r.headline || getProgramme(r.slug)?.headline || undefined,
       seoDescription: r.seoDescription || r.summary,
       summary: r.summary,
       intro: r.intro,

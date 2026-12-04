@@ -21,7 +21,7 @@ const lora = Lora({ variable: "--font-heading", subsets: ["latin"], display: "sw
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `Medical Counselling in Nepal | ${siteConfig.shortName}`,
+    default: `MBBS Abroad Consultancy in Nepal | ${siteConfig.shortName}`,
     template: `%s | ${siteConfig.shortName}`,
   },
   description: siteConfig.description,

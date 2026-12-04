@@ -98,6 +98,7 @@ export type SiteSettings = {
   contact: SiteContact;
   social: SocialLink[];
   company: typeof siteConfig.company;
+  certificates: { title: string; image: ImageValue }[];
   hasContactChannel: boolean;
   hasCompanyDetails: boolean;
 };
@@ -135,10 +136,14 @@ export async function getSiteSettings(): Promise<SiteSettings> {
     consultancyApproval: nz(comp.consultancyApproval),
     establishedYear: nz(comp.establishedYear),
   };
+  const certificates = on<{ title: string; image: ImageValue }>(data.certificates)
+    .filter((c) => hasImage(c.image))
+    .map((c) => ({ title: c.title, image: { ...c.image, alt: c.image.alt || c.title } }));
   return {
     contact,
     social,
     company,
+    certificates,
     hasContactChannel: Boolean(contact.phone || contact.whatsapp || contact.email || contact.address),
     hasCompanyDetails: Object.values(company).some(Boolean),
   };

@@ -45,7 +45,10 @@ export default async function SuccessStoriesPage() {
           <Band key={s.id}>
             <Container>
               {stories.length > 0 ? (
+                <>
+                <h2 className="mb-10 text-3xl font-extrabold sm:text-4xl">Nepali students studying medicine abroad, in their own words</h2>
                 <StoriesBrowser testimonials={stories} destinations={destinations.map((d) => ({ slug: d.slug, name: d.name }))} />
+                </>
               ) : (
                 <div className="mx-auto max-w-3xl">
                   <StoriesEmpty />

@@ -30,6 +30,7 @@ export default async function ProgrammesPage() {
             return programmes.length === 0 ? null : (
               <Band key={s.id}>
                 <Container>
+                  <h2 className="mb-10 text-3xl font-extrabold sm:text-4xl">Medical and healthcare programmes for Nepali students</h2>
                   <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {programmes.map((p, j) => (
                       <li key={p.slug}>

@@ -17,6 +17,8 @@ export const mainNav: NavItem[] = [
 export const footerNav = {
   explore: [
     { label: "About Us", href: "/about" },
+    { label: "Why Trust Cerebellum", href: "/why-trust-cerebellum" },
+    { label: "Choosing an MBBS Consultancy", href: "/mbbs-abroad-consultancy-nepal" },
     { label: "Study Destinations", href: "/destinations" },
     { label: "Programmes", href: "/programs" },
     { label: "Scholarships", href: "/scholarships" },

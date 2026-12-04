@@ -33,12 +33,12 @@ export async function HomeHero({ section }: { section: Section }) {
   const [destinations, programmes] = await Promise.all([getDestinations(), getProgrammes()]);
   const d = section.data as HeroData;
   const show = visible(section);
-  const { establishedYear, registrationNo } = (await getSiteSettings()).company;
+  const { establishedYear, registrationNo, panNo } = (await getSiteSettings()).company;
   const chips = show("chips")
     ? [
         ...textsOf(d.chips),
         // Shown automatically once real certificate details are in Admin → Contact details & company.
-        ...(registrationNo ? ["Registered education consultancy"] : []),
+        ...(registrationNo ? ["Registered education consultancy"] : panNo ? [`Registered company · PAN ${panNo}`] : []),
         ...(establishedYear ? [`Guiding students since ${establishedYear}`] : []),
       ]
     : [];

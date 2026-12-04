@@ -63,6 +63,7 @@ export default async function ProgrammePage({ params }: PageProps<"/programs/[sl
         title={
           <>
             <span className="text-brand-gradient">{p.name}</span> for Nepali students
+            {p.headline && " "}{p.headline && <span className="mt-3 block text-2xl leading-snug font-bold sm:text-3xl">{p.headline}</span>}
           </>
         }
         description={p.intro || undefined}

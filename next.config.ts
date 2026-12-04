@@ -32,6 +32,9 @@ const nextConfig: NextConfig = {
       // British spelling, which visitors type and other sites may link to.
       { source: "/programmes", destination: "/programs", permanent: true },
       { source: "/programmes/:slug", destination: "/programs/:slug", permanent: true },
+      // Old / guessed programme addresses that Google has seen.
+      { source: "/programs/bsc-nursing", destination: "/programs/nursing", permanent: true },
+      { source: "/programs/bsc-nursing-abroad", destination: "/programs/nursing", permanent: true },
     ];
   },
   async headers() {

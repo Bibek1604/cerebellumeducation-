@@ -42,13 +42,13 @@ export const siteConfig = {
   shortName: "Cerebellum",
   tagline: "International Medical Education Consultancy",
   description:
-    "Cerebellum Education Network is a Kathmandu consultancy that runs CEE preparation classes and guides Nepali students and parents through studying medicine abroad, from counselling and university selection to applications, visas and pre-departure support.",
+    "Cerebellum Education Network is a trusted MBBS and nursing consultancy in Kathmandu, Nepal. We run CEE preparation classes and guide Nepali students and parents through studying medicine abroad, from counselling and university selection to applications, visas and pre-departure support.",
 
   /** Public URL, used for canonical links, sitemap and Open Graph. Set NEXT_PUBLIC_SITE_URL in production. */
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
 
   /** Content revision date shown on legal pages and used in the sitemap. Update when content changes. */
-  lastUpdated: "2026-11-25",
+  lastUpdated: "2026-12-04",
 
   contact: {
     phone: "+977 974-2823747" as string | null,
@@ -56,34 +56,49 @@ export const siteConfig = {
     phoneHref: "+9779742823747" as string | null,
     // International format without + or spaces
     whatsapp: "9779742823747" as string | null,
-    // TODO(owner): public enquiry email
-    email: null as string | null,
+    email: "info.cerebellumedu@gmail.com" as string | null,
+    // Inbox that receives Contact and Book Counselling form messages (not shown on the site). CONTACT_TO_EMAIL overrides it.
+    enquiryInbox: "cerebellumeducation@gmail.com",
     address: {
-      line1: "Ramshah Path",
+      // As on the PAN certificate (Ward No. 28, New Plaza) and the Google Maps listing (Ramshah Path).
+      line1: "Ramshah Path, New Plaza",
+      line2: "Kathmandu Metropolitan City, Ward No. 28",
       city: "Kathmandu",
       region: "Bagmati Province",
       postalCode: "44600",
       country: "Nepal",
     } as Address | null,
     officeHours: ["Sunday – Friday: 9:00 AM – 6:00 PM"] as string[] | null,
-    // TODO(owner): Google Maps "Embed a map" iframe src URL
-    mapEmbedUrl: null as string | null,
-    // Google Maps share link for "Get directions"
-    mapLink: "https://www.google.com/maps?cid=6945449508289531818" as string | null,
+    // Google Maps "Embed a map" src for the office listing; the pin's coordinates (!2d/!3d) also feed the schema geo.
+    mapEmbedUrl:
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1766.2!2d85.3219931!3d27.7011323!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb19002ba24213%3A0x606331877b024faa!2sCerebellum%20Education%20Network%20Pvt.%20Ltd.!5e0!3m2!1sen!2snp!4v1764850000000!5m2!1sen!2snp" as string | null,
+    // Google Maps share link for "Get directions" (Cerebellum Education Network Pvt. Ltd. listing)
+    mapLink: "https://maps.app.goo.gl/sPixgT7rxmSkH5AU6" as string | null,
   },
 
-  // TODO(owner): official social profiles, e.g. { platform: "facebook", label: "Facebook", href: "https://facebook.com/..." }
-  social: [] as SocialLink[],
+  social: [
+    { platform: "facebook", label: "Facebook", href: "https://www.facebook.com/p/Cerebellum-Education-Network-61572252481995/" },
+    { platform: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@cerebellumeducation" },
+  ] as SocialLink[],
 
-  // TODO(owner): company registration details exactly as on official certificates
+  // Company details exactly as on official certificates (PAN certificate, Inland Revenue Office Putalisadak).
+  // TODO(owner): company registration number (Office of the Company Registrar) and MoEST consultancy permission.
   company: {
-    legalName: null,
+    legalName: "Cerebellum Education Network Pvt. Ltd.",
     registrationNo: null,
     registeredWith: null,
-    panNo: null,
+    panNo: "621250963",
     consultancyApproval: null,
     establishedYear: null,
   } as CompanyDetails,
+
+  /** Photos of official certificates, shown on the "Why trust Cerebellum" and About pages. */
+  certificates: [
+    {
+      title: "PAN registration certificate (Inland Revenue Department, Government of Nepal)",
+      image: { src: "/images/certificates/pan-certificate.jpg", alt: "PAN registration certificate of Cerebellum Education Network Pvt. Ltd., issued by the Inland Revenue Office, Putalisadak" },
+    },
+  ] as { title: string; image: { src: string; alt: string } }[],
 };
 
 /**

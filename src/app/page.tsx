@@ -16,9 +16,9 @@ import type { Section } from "@/cms/types";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "MBBS Abroad & Medical Counselling in Nepal | Cerebellum",
+  title: "MBBS Abroad Consultancy in Nepal | Cerebellum",
   description:
-    "Kathmandu consultancy for CEE classes and medical counselling: MBBS, BDS and nursing options, MEC eligibility and admission help.",
+    "Trusted MBBS & nursing consultancy in Kathmandu. Admission help for Bangladesh, the Philippines & more, CEE classes and free counselling.",
   path: "/",
   absoluteTitle: true,
 });

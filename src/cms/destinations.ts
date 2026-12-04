@@ -35,6 +35,7 @@ type Row = {
   sources: unknown;
   faqs: unknown;
   seoTitle?: string;
+  headline?: string;
   seoDescription: string;
 };
 
@@ -57,6 +58,7 @@ export async function getDestinations(): Promise<Destination[]> {
       tagline: r.tagline,
       // Content saved before this field existed falls back to the built-in title.
       seoTitle: r.seoTitle || getDestination(r.slug)?.seoTitle || `Study Medicine in ${r.name} for Nepali Students`,
+      headline: r.headline || getDestination(r.slug)?.headline || undefined,
       seoDescription: r.seoDescription || r.summary,
       summary: r.summary,
       overview: textsOf(r.overview),

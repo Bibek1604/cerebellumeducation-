@@ -30,6 +30,8 @@ export type Destination = {
   tagline: string;
   /** Page title for search engines, without the brand name */
   seoTitle: string;
+  /** Optional second line of the page's main heading (H1), e.g. "Admission consultancy for Nepali students" */
+  headline?: string;
   /** Meta description, 120–160 characters */
   seoDescription: string;
   summary: string;
@@ -81,6 +83,8 @@ export type Programme = {
   showNepalRules?: boolean;
   /** Page title for search engines, without the brand name */
   seoTitle: string;
+  /** Optional second line of the page's main heading (H1), e.g. "Admission consultancy for Nepali students" */
+  headline?: string;
   /** Meta description, 120–160 characters */
   seoDescription: string;
   summary: string;

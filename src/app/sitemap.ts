@@ -22,6 +22,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ["/programs", 0.9],
     ["/book-counselling", 0.9],
     ["/admission-process", 0.8],
+    ["/mbbs-abroad-consultancy-nepal", 0.9],
+    ["/why-trust-cerebellum", 0.8],
     ["/about", 0.7],
     ["/scholarships", 0.7],
     ["/faqs", 0.7],

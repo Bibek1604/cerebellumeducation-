@@ -29,7 +29,7 @@ function ReelCover({ reel }: { reel: Reel }) {
       {reel.thumbnail ? (
         <Image
           src={reel.thumbnail.src}
-          alt=""
+          alt={reel.thumbnail.alt || reel.title}
           fill
           sizes="(min-width: 1024px) 22vw, (min-width: 640px) 33vw, 50vw"
           className="-z-20 object-cover transition-transform duration-500 group-hover:scale-105"

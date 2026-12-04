@@ -15,9 +15,10 @@ export function registerNode() {
   if (prod && (!site || site.includes("your-domain"))) warnings.push("NEXT_PUBLIC_SITE_URL is not set to the real website address: canonical links and the sitemap will be wrong.");
   if (prod && site.startsWith("http://")) warnings.push("NEXT_PUBLIC_SITE_URL uses http://. Serve the site over https.");
 
-  const email = Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_TO_EMAIL);
+  // The inbox falls back to siteConfig.contact.enquiryInbox when CONTACT_TO_EMAIL is not set.
+  const email = Boolean(process.env.RESEND_API_KEY);
   const webhook = Boolean(process.env.ENQUIRY_WEBHOOK_URL);
-  if (!email && !webhook) warnings.push("No enquiry delivery is configured (RESEND_API_KEY + CONTACT_TO_EMAIL, or ENQUIRY_WEBHOOK_URL): forms will tell visitors to contact you directly.");
+  if (!email && !webhook) warnings.push("No enquiry delivery is configured (RESEND_API_KEY, or ENQUIRY_WEBHOOK_URL): forms will tell visitors to contact you directly.");
   if (process.env.RESEND_API_KEY && !process.env.CONTACT_FROM_EMAIL) warnings.push("CONTACT_FROM_EMAIL is not set: Resend's test sender will be used, which only delivers to your own Resend account.");
 
   if (prod && !process.env.DATABASE_URL) warnings.push("DATABASE_URL is not set: Admin Panel content is stored in the .data folder on this server. Back it up.");

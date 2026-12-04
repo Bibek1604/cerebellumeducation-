@@ -53,7 +53,15 @@ export function organizationJsonLd(settings: SiteSettings) {
     description: siteConfig.description,
     alternateName: siteConfig.shortName,
     areaServed: { "@type": "Country", name: "Nepal" },
-    knowsAbout: ["CEE preparation classes", "Medical education abroad", "MBBS admissions", "Medical career counselling in Nepal", "MECEE-BL (CEE)", "MEC Eligibility Letter"],
+    knowsAbout: [
+      "MBBS abroad consultancy in Nepal",
+      "MBBS in Bangladesh",
+      "MBBS/MD in the Philippines",
+      "BSc Nursing abroad",
+      "CEE preparation classes",
+      "MECEE-BL (CEE)",
+      "MEC Eligibility Letter",
+    ],
   };
   if (contact.email) data.email = contact.email;
   if (contact.phone) data.telephone = contact.phone;
@@ -70,6 +78,7 @@ export function organizationJsonLd(settings: SiteSettings) {
   if (social.length) data.sameAs = social.map((s) => s.href);
   if (company.legalName) data.legalName = company.legalName;
   if (company.registrationNo) data.identifier = company.registrationNo;
+  if (company.panNo) data.taxID = company.panNo;
   if (company.establishedYear) data.foundingDate = company.establishedYear;
   // openingHoursSpecification, hasMap and geo belong to places, so they need the address as well.
   if (contact.address) {

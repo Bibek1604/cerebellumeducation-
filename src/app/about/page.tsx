@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Container, Section as Band } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -187,7 +188,7 @@ async function AboutSection({ section, prevWhite }: { section: Section; prevWhit
 
     case "company": {
       // Rendered only when registration details are filled in (Admin → Contact details & company).
-      const { company, hasCompanyDetails } = await getSiteSettings();
+      const { company, hasCompanyDetails, certificates } = await getSiteSettings();
       if (!hasCompanyDetails) return null;
       const rows = (
         [
@@ -212,6 +213,20 @@ async function AboutSection({ section, prevWhite }: { section: Section; prevWhit
                   </div>
                 ))}
               </dl>
+              {certificates.length > 0 && (
+                <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+                  {certificates.map((c) => (
+                    <li key={c.image.src}>
+                      <a href={c.image.src} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-xl border border-line">
+                        <Image src={c.image.src} alt={c.image.alt} width={300} height={400} sizes="(min-width: 640px) 15vw, 45vw" className="h-auto w-full" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <p className="mt-6 text-sm">
+                <Link href="/why-trust-cerebellum" className="font-semibold text-primary hover:underline">How to verify us and any other consultancy</Link>
+              </p>
             </div>
           </Container>
         </section>

@@ -132,9 +132,10 @@ const all: Programme[] = [
     shortName: "Nursing",
     category: "Allied health",
     icon: "heart",
-    seoTitle: "BSc Nursing for Nepali Students: Study Options",
+    seoTitle: "Nursing Consultancy in Nepal: BSc Nursing Abroad",
+    headline: "BSc nursing abroad: consultancy for Nepali students",
     seoDescription:
-      "Bachelor-level nursing for Nepali students: entry requirements, CEE (MECEE-BL), MEC eligibility letter, duration, countries and registration.",
+      "Nursing consultancy in Kathmandu for BSc Nursing abroad: entry requirements, CEE (MECEE-BL), MEC eligibility letter, duration, countries and registration.",
     summary: "Degree programmes preparing students for professional nursing practice and patient care.",
     intro:
       "Bachelor's-level nursing programmes prepare students for professional practice in hospitals and community healthcare.",

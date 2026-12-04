@@ -162,6 +162,7 @@ export default async function DestinationPage({
               <h1 className="text-4xl leading-[1.06] font-extrabold sm:text-5xl lg:text-[3.6rem]">
                 {hero.titlePrefix ? `${c(hero.titlePrefix)} ` : null}
                 <span className="text-brand-gradient">{d.name}</span>
+                {d.headline && " "}{d.headline && <span className="mt-3 block text-2xl leading-snug font-bold text-ink sm:text-3xl">{d.headline}</span>}
               </h1>
               <span
                 aria-hidden

@@ -95,9 +95,10 @@ const all: Destination[] = [
     capital: "Dhaka",
     coordinates: "23.81° N · 90.41° E",
     tagline: "English-medium MBBS and BDS with a curriculum familiar to South Asian students",
-    seoTitle: "MBBS in Bangladesh for Nepali Students",
+    seoTitle: "MBBS in Bangladesh Consultancy in Nepal",
+    headline: "Admission consultancy for Nepali students",
     seoDescription:
-      "MBBS and BDS in Bangladesh for Nepali students: English-medium programmes, eligibility, admission steps, the MEC eligibility letter and recognition.",
+      "MBBS in Bangladesh consultancy in Kathmandu: English-medium MBBS and BDS, eligibility, admission steps, the MEC eligibility letter and recognition.",
     summary:
       "Bangladesh offers English-medium MBBS and BDS programmes regulated by the Bangladesh Medical and Dental Council, with a disease profile and curriculum familiar to students from the region.",
     overview: [
@@ -396,9 +397,10 @@ const all: Destination[] = [
     capital: "Manila",
     coordinates: "14.60° N · 120.98° E",
     tagline: "An American-style MD pathway taught entirely in English",
-    seoTitle: "Medicine in the Philippines for Nepali Students",
+    seoTitle: "MBBS (MD) in Philippines Consultancy in Nepal",
+    headline: "MBBS/MD consultancy for Nepali students",
     seoDescription:
-      "Pre-med plus a four-year MD in the Philippines for Nepali students: taught in English, NMAT entry, eligibility and MEC eligibility letter.",
+      "MBBS/MD in the Philippines consultancy in Nepal: pre-med plus a four-year MD taught in English, NMAT entry, eligibility and the MEC eligibility letter.",
     summary:
       "The Philippines follows an American-style pathway: a pre-medical bachelor's degree followed by a four-year Doctor of Medicine (MD), all taught in English.",
     overview: [

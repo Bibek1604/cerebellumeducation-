@@ -104,7 +104,7 @@ export const seedPosts: SeedPost[] = [
       },
       {
         heading: "CEE classes and counselling at Cerebellum",
-        text: "Cerebellum Education Network runs CEE preparation classes and also counsels students and parents on what comes after the exam. Our office is at Ramshah Path, Kathmandu. For current class information, [contact us](/contact) or [book a free counselling session](/book-counselling).\n\nNo class can guarantee a rank or a seat. Be careful with anyone who promises one.",
+        text: "Cerebellum Education Network runs CEE preparation classes and also counsels students and parents on what comes after the exam. Our office is at Ramshah Path, New Plaza, Kathmandu. For current class information, [contact us](/contact) or [book a free counselling session](/book-counselling).\n\nNo class can guarantee a rank or a seat. Be careful with anyone who promises one.",
       },
       {
         heading: "After the exam",
@@ -113,6 +113,80 @@ export const seedPosts: SeedPost[] = [
       {
         heading: "Official sources",
         text: "- [MEC frequently asked questions](https://mec.gov.np/frontfaq)\n- [MEC syllabus page](https://www.mec.gov.np/category/syllabus)\n- [MEC online application](https://entrance.mec.gov.np/)",
+      },
+    ],
+  },
+  {
+    slug: "check-educational-consultancy-registered-nepal",
+    title: "How to Check if a Consultancy Is Registered in Nepal",
+    date: "2026-12-04",
+    excerpt: "Before you trust an MBBS or nursing consultancy in Nepal with your fees and documents, check these five things: registration, PAN, permission, office and reviews.",
+    cover: { src: "/images/why-parents.jpg", alt: "Parents and a student checking documents in a counselling meeting" },
+    blocks: [
+      {
+        heading: "",
+        text: "Families in Nepal often spend lakhs of rupees through an educational consultancy, so the first question should be simple: is this consultancy real and registered? This checklist works for any consultancy, including ours.",
+      },
+      {
+        heading: "1. Ask for the company registration certificate",
+        text: "A consultancy that runs as a company is registered with the Office of the Company Registrar. Ask to see the certificate and check that the name on it matches the signboard, the website and the receipts you will get.",
+      },
+      {
+        heading: "2. Check the PAN or VAT certificate",
+        text: "Every registered business has a PAN (Permanent Account Number) certificate from the Inland Revenue Department. It shows the business name, address and type of business, for example educational counselling. It is usually displayed in the office. A business that cannot show one, or will not give a proper bill, is a warning sign.",
+      },
+      {
+        heading: "3. Ask for the education consultancy permission",
+        text: "Ask whether the consultancy has permission to operate as an educational consultancy under the Ministry of Education, Science and Technology (MoEST), and ask to see the letter. Note the date, and ask whether it has been renewed.",
+      },
+      {
+        heading: "4. Visit the office and match the details",
+        text: "Visit in person. The name, address and phone number should be the same on the certificates, the website, Google Maps and social media. Different names or numbers on different platforms deserve a question.",
+      },
+      {
+        heading: "5. Read reviews and talk to real students",
+        text: "Read Google reviews over a long period, not just the latest week, and ask to speak to a student or parent who has already been placed. A genuine consultancy will arrange it.",
+      },
+      {
+        heading: "Check the university and the MEC rules too",
+        text: "A registered consultancy can still recommend the wrong university. Check that the university is listed in the [World Directory of Medical Schools](https://search.wdoms.org/), and that the Medical Education Commission (MEC) will issue an Eligibility Letter for that exact programme. Read [After CEE Result 2083: All Your Options](/blog/after-cee-result-options) for what MEC says about the letter.",
+      },
+      {
+        heading: "Checking Cerebellum",
+        text: "Our PAN certificate, office address and contact details are on our [Why trust Cerebellum](/why-trust-cerebellum) page, and you are welcome to see the originals at our office. For more advice on choosing, read [how to choose the best MBBS consultancy in Nepal](/mbbs-abroad-consultancy-nepal).",
+      },
+      {
+        heading: "कन्सल्टेन्सी दर्ता भएको छ कि छैन कसरी जाँच्ने?",
+        text: "कम्पनी दर्ता प्रमाणपत्र, PAN प्रमाणपत्र र शिक्षा, विज्ञान तथा प्रविधि मन्त्रालयको अनुमति पत्र हेर्न माग्नुहोस्। कार्यालयमा आफैं जानुहोस् र नाम, ठेगाना र फोन नम्बर वेबसाइट तथा गुगल म्यापसँग मिल्छ कि मिल्दैन जाँच्नुहोस्।",
+      },
+    ],
+  },
+  {
+    slug: "fake-mbbs-consultancy-red-flags",
+    title: "10 Red Flags of a Fake MBBS Consultancy in Nepal",
+    date: "2026-12-04",
+    excerpt: "Guaranteed seats, same-day deposits, cash payments: ten warning signs that an MBBS consultancy is not safe, and the questions to ask instead.",
+    cover: { src: "/images/why-counselling.jpg", alt: "A student asking a counsellor questions about MBBS abroad" },
+    blocks: [
+      {
+        heading: "",
+        text: "Most consultancies in Kathmandu are honest, but every year some families lose money or time to bad advice. These are the warning signs our counsellors hear about most often.",
+      },
+      {
+        heading: "The 10 red flags",
+        text: "- Guaranteed admission or a guaranteed licence. No one can guarantee a university's decision, a visa or a licensing exam\n- Pressure to pay a deposit today to hold a seat\n- Tuition asked for in cash or into a personal account. Tuition should go to the university's own account, with the university's receipt\n- No clear answer about the MEC Eligibility Letter, or advice that you don't need it\n- A university you can't find in the [World Directory of Medical Schools](https://search.wdoms.org/) or on its own website\n- A programme shorter than the same level in Nepal. MEC does not issue the Eligibility Letter for these\n- No office, or no registration documents when you ask\n- Different names or phone numbers on the website, Google Maps and social media\n- Fees that are never written down, or a service charge that keeps changing\n- Reviews that all appeared at once, or no reviews at all",
+      },
+      {
+        heading: "Questions to ask instead",
+        text: "- Which universities do you work with, and since when?\n- Can I speak to a student or parent you placed there?\n- What exactly does your service fee include?\n- Who pays the university, and how?\n- What happens if my visa or Eligibility Letter is refused?",
+      },
+      {
+        heading: "If something feels wrong",
+        text: "Stop and get a second opinion before you pay. Check MEC notices on [mec.gov.np](https://www.mec.gov.np), and read [how to check if a consultancy is registered in Nepal](/blog/check-educational-consultancy-registered-nepal).",
+      },
+      {
+        heading: "Get a second opinion from Cerebellum",
+        text: "Our first consultation is free, and we are happy to look at an offer you received elsewhere. See [why families trust Cerebellum](/why-trust-cerebellum), or [book a free counselling session](/book-counselling).",
       },
     ],
   },

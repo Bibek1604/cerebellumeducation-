@@ -1,6 +1,10 @@
 import "server-only";
 import type { EnquiryValues } from "./validations";
 import { logger } from "./logger";
+import { siteConfig } from "@/config/site";
+
+/** Where form messages are emailed: CONTACT_TO_EMAIL (comma-separated) or the built-in inbox. */
+const enquiryInbox = () => (process.env.CONTACT_TO_EMAIL || siteConfig.contact.enquiryInbox).split(",").map((s) => s.trim()).filter(Boolean);
 
 const log = logger("enquiry");
 
@@ -11,7 +15,8 @@ const log = logger("enquiry");
  *  Enquiries are validated in /api/enquiry and delivered by the first
  *  configured method (see .env.example):
  *
- *   1. Email via Resend        RESEND_API_KEY + CONTACT_TO_EMAIL
+ *   1. Email via Resend        RESEND_API_KEY (+ CONTACT_TO_EMAIL, default
+ *                              siteConfig.contact.enquiryInbox)
  *                              (+ CONTACT_FROM_EMAIL on a verified domain)
  *   2. Webhook                 ENQUIRY_WEBHOOK_URL (+ ENQUIRY_WEBHOOK_SECRET)
  *   3. Console log (dev only)  ENQUIRY_DELIVERY=log — ignored when
@@ -81,7 +86,7 @@ async function sendViaResend(enquiry: EnquiryValues, meta: Meta): Promise<Delive
       headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         from: process.env.CONTACT_FROM_EMAIL ?? "Cerebellum Website <onboarding@resend.dev>",
-        to: process.env.CONTACT_TO_EMAIL!.split(",").map((s) => s.trim()),
+        to: enquiryInbox(),
         reply_to: enquiry.email,
         subject,
         html,
@@ -123,7 +128,7 @@ async function sendViaWebhook(enquiry: EnquiryValues, meta: Meta): Promise<Deliv
 }
 
 export async function deliverEnquiry(enquiry: EnquiryValues, meta: Meta): Promise<DeliveryResult> {
-  if (process.env.RESEND_API_KEY && process.env.CONTACT_TO_EMAIL) return sendViaResend(enquiry, meta);
+  if (process.env.RESEND_API_KEY && enquiryInbox().length) return sendViaResend(enquiry, meta);
   if (process.env.ENQUIRY_WEBHOOK_URL) return sendViaWebhook(enquiry, meta);
   if (process.env.ENQUIRY_DELIVERY === "log" && process.env.NODE_ENV !== "production") {
     console.info("[enquiry] (dev log delivery, not sent anywhere)\n" + rows({ ...cleanPayload(enquiry), ...meta }).map(([k, v]) => `  ${k}: ${v}`).join("\n"));

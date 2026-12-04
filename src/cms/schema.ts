@@ -561,6 +561,19 @@ const siteSpec: FieldSpec[] = [
       { type: "text", key: "establishedYear", label: "Established (year)", format: "digits", maxLength: 4 },
     ],
   },
+  {
+    type: "list",
+    key: "certificates",
+    label: "Certificate photos",
+    help: "Photos of official documents (PAN, company registration, MoEST permission). Shown on the 'Why trust Cerebellum' and About pages.",
+    itemLabel: "certificate",
+    titleKey: "title",
+    max: 6,
+    fields: [
+      { type: "text", key: "title", label: "Name of the document", maxLength: 140 },
+      { type: "image", key: "image", label: "Photo or scan" },
+    ],
+  },
 ];
 
 const c = siteConfig.contact;
@@ -587,6 +600,7 @@ const siteDefaults = (): SettingsContent => ({
     },
     social: items("soc", siteConfig.social.map((s) => ({ platform: s.platform, label: s.label, href: s.href }))),
     company: Object.fromEntries(Object.entries(siteConfig.company).map(([k, v]) => [k, v ?? ""])),
+    certificates: items("cert", siteConfig.certificates.map((c) => ({ title: c.title, image: { src: c.image.src, alt: c.image.alt, position: "" } }))),
   },
 });
 
