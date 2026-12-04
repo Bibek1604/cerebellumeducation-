@@ -97,6 +97,8 @@ const all: Destination[] = [
     tagline: "English-medium MBBS and BDS with a curriculum familiar to South Asian students",
     seoTitle: "MBBS in Bangladesh Consultancy in Nepal",
     headline: "Admission consultancy for Nepali students",
+    nepaliSummary:
+      "बंगलादेशमा नेपाली विद्यार्थीहरूले अंग्रेजी माध्यममा MBBS र BDS पढ्न सक्छन्, र यहाँको पाठ्यक्रम दक्षिण एसियाली विद्यार्थीहरूलाई परिचित छ। विदेशमा चिकित्सा शिक्षा पढ्न जानुअघि चिकित्सा शिक्षा आयोग (MEC) बाट योग्यता प्रमाणपत्र (Eligibility Letter) लिनुपर्छ। विश्वविद्यालय छनोट, भर्ना, कागजात र भिसाका लागि सेरेबेलम एजुकेसन नेटवर्क, रामशाह पथ, काठमाडौंमा निःशुल्क परामर्श लिन सक्नुहुन्छ।",
     seoDescription:
       "MBBS in Bangladesh consultancy in Kathmandu: English-medium MBBS and BDS, eligibility, admission steps, the MEC eligibility letter and recognition.",
     summary:
@@ -399,6 +401,8 @@ const all: Destination[] = [
     tagline: "An American-style MD pathway taught entirely in English",
     seoTitle: "MBBS (MD) in Philippines Consultancy in Nepal",
     headline: "MBBS/MD consultancy for Nepali students",
+    nepaliSummary:
+      "फिलिपिन्समा पहिले प्रि-मेडिकल स्नातक (BS) र त्यसपछि चार वर्षको Doctor of Medicine (MD) पढिन्छ, र सबै पढाइ अंग्रेजीमा हुन्छ। MD मा भर्ना हुन NMAT परीक्षा दिनुपर्छ। विदेशमा चिकित्सा शिक्षा पढ्न जानुअघि चिकित्सा शिक्षा आयोग (MEC) बाट योग्यता प्रमाणपत्र (Eligibility Letter) लिनुपर्छ। फिलिपिन्समा MBBS/MD का लागि सेरेबेलम एजुकेसन नेटवर्क, काठमाडौंमा निःशुल्क परामर्श लिन सक्नुहुन्छ।",
     seoDescription:
       "MBBS/MD in the Philippines consultancy in Nepal: pre-med plus a four-year MD taught in English, NMAT entry, eligibility and the MEC eligibility letter.",
     summary:

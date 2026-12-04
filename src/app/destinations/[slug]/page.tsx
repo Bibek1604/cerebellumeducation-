@@ -27,7 +27,8 @@ import {
   withCountry,
 } from "@/cms/destinations";
 import { getProgrammes } from "@/cms/programmes";
-import { getSteps } from "@/cms/content";
+import { getSteps, textsOf } from "@/cms/content";
+import { destinationPageDefaults } from "@/cms/schema-destinations";
 import { homeRegulators } from "@/data/sources";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 import { pad2 } from "@/lib/utils";
@@ -64,6 +65,7 @@ const blocks = [
   { id: "costs", label: "Costs" },
   { id: "nepal", label: "Nepal requirements" },
   { id: "recognition", label: "Recognition & licensing" },
+  { id: "consultancy", label: "Why Cerebellum" },
   { id: "faqs", label: "FAQs" },
 ];
 
@@ -116,8 +118,12 @@ export default async function DestinationPage({
       d.recognition.length + d.sources.length > 0 ||
       show("recognition.important") ||
       show("recognition.regulatorsTitle"),
+    consultancy: true,
     faqs: d.faqs.length > 0,
   };
+  // Layouts saved before this block existed have no text for it: use the built-in wording.
+  const cons = t.consultancy?.heading ? t.consultancy : destinationPageDefaults().data.consultancy as Record<string, unknown>;
+  const consPoints = textsOf(cons.points);
   const sections = blocks.filter((b) => show(b.id) && hasContent[b.id]);
   const on = (id: string) => sections.some((b) => b.id === id);
 
@@ -499,6 +505,29 @@ export default async function DestinationPage({
                     />
                   )}
                 </div>
+              </Block>
+            )}
+
+            {on("consultancy") && (
+              <Block id="consultancy" title={c(cons.heading)}>
+                {consPoints.length > 0 && <CheckList items={consPoints.map(c)} className="max-w-3xl" />}
+                <p className="mt-6 max-w-3xl text-ink">
+                  Compare us with others using our guide to{" "}
+                  <Link href="/mbbs-abroad-consultancy-nepal" className="font-semibold text-primary hover:underline">
+                    choosing the best MBBS consultancy in Nepal
+                  </Link>
+                  , or see{" "}
+                  <Link href="/why-trust-cerebellum" className="font-semibold text-primary hover:underline">
+                    why families trust Cerebellum
+                  </Link>
+                  .
+                </p>
+                {d.nepaliSummary && (
+                  <div lang="ne" className="mt-8 max-w-3xl rounded-2xl border border-line bg-muted p-6">
+                    {cons.nepaliHeading ? <h3 className="text-lg font-extrabold text-navy">{c(cons.nepaliHeading)}</h3> : null}
+                    <p className="mt-2 leading-relaxed text-ink">{d.nepaliSummary}</p>
+                  </div>
+                )}
               </Block>
             )}
 

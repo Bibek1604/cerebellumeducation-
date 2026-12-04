@@ -24,6 +24,7 @@ type Row = {
   faqs: unknown;
   seoTitle?: string;
   headline?: string;
+  nepaliSummary?: string;
   seoDescription: string;
 };
 
@@ -44,6 +45,7 @@ export async function getProgrammes(): Promise<Programme[]> {
       // Content saved before this field existed falls back to the built-in title.
       seoTitle: r.seoTitle || getProgramme(r.slug)?.seoTitle || `${r.name} for Nepali Students`,
       headline: r.headline || getProgramme(r.slug)?.headline || undefined,
+      nepaliSummary: r.nepaliSummary || getProgramme(r.slug)?.nepaliSummary || undefined,
       seoDescription: r.seoDescription || r.summary,
       summary: r.summary,
       intro: r.intro,

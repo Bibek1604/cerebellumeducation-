@@ -134,6 +134,8 @@ const all: Programme[] = [
     icon: "heart",
     seoTitle: "Nursing Consultancy in Nepal: BSc Nursing Abroad",
     headline: "BSc nursing abroad: consultancy for Nepali students",
+    nepaliSummary:
+      "विदेशमा BSc नर्सिङ पढ्न चाहने नेपाली विद्यार्थीहरूले पनि CEE (MECEE-BL) र चिकित्सा शिक्षा आयोग (MEC) को योग्यता प्रमाणपत्र (Eligibility Letter) सम्बन्धी नियम पहिले नै बुझ्नुपर्छ। देश र कलेज छनोट, भर्ना र कागजातका लागि सेरेबेलम एजुकेसन नेटवर्क, काठमाडौंमा निःशुल्क परामर्श लिन सक्नुहुन्छ।",
     seoDescription:
       "Nursing consultancy in Kathmandu for BSc Nursing abroad: entry requirements, CEE (MECEE-BL), MEC eligibility letter, duration, countries and registration.",
     summary: "Degree programmes preparing students for professional nursing practice and patient care.",

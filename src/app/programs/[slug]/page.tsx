@@ -170,7 +170,7 @@ export default async function ProgrammePage({ params }: PageProps<"/programs/[sl
         </section>
       )}
 
-      {(showJourney || showFaqs) && (
+      {(showJourney || showFaqs || Boolean(p.nepaliSummary)) && (
         <Section tone="white">
           <Container>
             <div className={showJourney && showFaqs ? "grid gap-12 lg:grid-cols-2 lg:gap-16" : "max-w-3xl"}>
@@ -196,6 +196,12 @@ export default async function ProgrammePage({ params }: PageProps<"/programs/[sl
                 <div>
                   <SectionHeading title={c(t.faqs?.heading)} />
                   <Accordion items={p.faqs} className="mt-8" />
+                </div>
+              )}
+              {p.nepaliSummary && (
+                <div lang="ne" className="rounded-2xl border border-line bg-muted p-6">
+                  <h2 className="text-lg font-extrabold text-navy">नेपालीमा सारांश</h2>
+                  <p className="mt-2 leading-relaxed text-ink">{p.nepaliSummary}</p>
                 </div>
               )}
             </div>

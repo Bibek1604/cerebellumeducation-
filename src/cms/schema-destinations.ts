@@ -95,6 +95,7 @@ export const destinationsSpec: FieldSpec[] = [
           { type: "textarea", key: "answer", label: "Answer", maxLength: 1200 },
         ],
       },
+      { type: "textarea", key: "nepaliSummary", label: "Summary in Nepali (नेपालीमा सारांश)", maxLength: 1200, help: "Many parents search in Nepali. Shown near the end of the page. Leave empty to hide." },
       { type: "text", key: "headline", label: "Second line of the main heading", maxLength: 80, help: "Shown under the page's main heading, e.g. 'Admission consultancy for Nepali students'. Leave empty to hide." },
       { type: "text", key: "seoTitle", label: "Search engine title (up to 47 characters)", maxLength: 60, help: "The brand name is added after it. Leave empty for the standard title." },
       { type: "textarea", key: "seoDescription", label: "Search engine description (120–160 characters)", maxLength: 200 },
@@ -140,6 +141,7 @@ export const destinationsDefaults = (): SettingsContent => ({
       sources: items("src", d.sources.map((s) => ({ label: s.label, href: s.href, publisher: s.publisher ?? "" }))),
       faqs: items("fq", d.faqs.map((f) => ({ question: f.question, answer: f.answer }))),
       headline: d.headline ?? "",
+      nepaliSummary: d.nepaliSummary ?? "",
       seoTitle: d.seoTitle,
       seoDescription: d.seoDescription,
     })),
@@ -190,6 +192,11 @@ export const destinationPageSpec: FieldSpec[] = [
     { type: "textarea", key: "important", label: "'Important' note", hideable: true, maxLength: 400 },
     { type: "text", key: "regulatorsTitle", label: "Title above the home-country regulators", hideable: true, maxLength: 80 },
   ]),
+  block("consultancy", "Why choose Cerebellum", [
+    { type: "text", key: "heading", label: "Heading", maxLength: 120 },
+    textList("points", "Points", 8),
+    { type: "text", key: "nepaliHeading", label: "Heading above the Nepali summary", maxLength: 120 },
+  ], "The Nepali summary itself is edited per country under Study destinations."),
   block("faqs", "FAQs", [{ type: "text", key: "heading", label: "Heading", maxLength: 120 }]),
 ];
 
@@ -228,6 +235,17 @@ export const destinationPageDefaults = (): SettingsContent => ({
       important:
         "No university or consultancy can guarantee a medical licence or employment. Check your home regulator's current rules for foreign medical graduates before you apply.",
       regulatorsTitle: "Examples of home-country regulators",
+    },
+    consultancy: {
+      heading: "Why choose Cerebellum as your MBBS in {country} consultancy",
+      points: texts("cpt", [
+        "One counsellor follows your {country} application from the first meeting until you reach campus.",
+        "We check CEE (MECEE-BL) and the MEC Eligibility Letter rules before recommending any university in {country}.",
+        "Tuition is paid directly to the university in {country}, and you keep the university's own receipt.",
+        "You get a written checklist and timeline, and parents are welcome in every conversation.",
+        "We tell you honestly if {country} is not the right fit for your marks, budget or plans.",
+      ]),
+      nepaliHeading: "नेपालीमा सारांश",
     },
     faqs: { heading: "Studying medicine in {country}: common questions" },
   },

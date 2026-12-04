@@ -32,6 +32,8 @@ export type Destination = {
   seoTitle: string;
   /** Optional second line of the page's main heading (H1), e.g. "Admission consultancy for Nepali students" */
   headline?: string;
+  /** Optional short summary in Nepali */
+  nepaliSummary?: string;
   /** Meta description, 120–160 characters */
   seoDescription: string;
   summary: string;
@@ -85,6 +87,8 @@ export type Programme = {
   seoTitle: string;
   /** Optional second line of the page's main heading (H1), e.g. "Admission consultancy for Nepali students" */
   headline?: string;
+  /** Optional short summary in Nepali */
+  nepaliSummary?: string;
   /** Meta description, 120–160 characters */
   seoDescription: string;
   summary: string;
