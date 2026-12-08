@@ -21,7 +21,7 @@ import {
 import { contentTag } from "@/cms/content";
 import { sanitizeFor } from "@/cms/sanitize";
 import { getEntry } from "@/cms/schema";
-import { findAdmin, insertAdmin, listAdmins, readContent, removeAdmin, updateAdmin, writeContent } from "@/cms/store";
+import { findAdmin, listAdmins, readContent, removeAdmin, updateAdmin, writeContent } from "@/cms/store";
 import type { ContentKey } from "@/cms/types";
 import { audit, logger } from "@/lib/logger";
 
@@ -135,8 +135,20 @@ export async function saveContentAction(key: string, json: string): Promise<Save
     return { ok: false, error: "The changes could not be read. Please reload the page and try again." };
   }
 
+  // A bad link would otherwise be blanked and its button silently disappear from the site.
+  const problems: string[] = [];
+  let clean;
   try {
-    const clean = sanitizeFor(k, parsed);
+    clean = sanitizeFor(k, parsed, problems);
+  } catch {
+    return { ok: false, error: "The changes could not be read. Please reload the page and try again." };
+  }
+  if (problems.length) {
+    const more = problems.length > 1 ? ` (and ${problems.length - 1} more link${problems.length > 2 ? "s" : ""})` : "";
+    return { ok: false, error: `Not saved. Fix this link first: ${problems[0]}${more}` };
+  }
+
+  try {
     await writeContent(k, clean, admin.email);
     publish(k);
     audit.info("Content saved", { by: admin.email, key: k });
@@ -164,26 +176,6 @@ export async function contentStatus(key: string) {
 /* ───────────────────────────── Admin users ───────────────────────────── */
 
 export type UserFormState = { error?: string; success?: string };
-
-export async function createAdminAction(_: UserFormState, form: FormData): Promise<UserFormState> {
-  const me = await requireAdmin();
-  const name = String(form.get("name") ?? "").trim().slice(0, 80);
-  const email = String(form.get("email") ?? "").trim().toLowerCase().slice(0, 200);
-  const password = String(form.get("password") ?? "");
-  if (!name) return { error: "Enter a name." };
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: "Enter a valid email address." };
-  const problem = passwordProblem(password);
-  if (problem) return { error: problem };
-  try {
-    if (await findAdmin({ email })) return { error: "An admin with this email already exists." };
-    await insertAdmin({ email, name, passwordHash: await hashPassword(password) });
-  } catch (err) {
-    log.error("Could not create admin", { by: me.email, err });
-    return { error: `The admin was not added. ${STORAGE_ERROR}` };
-  }
-  audit.info("Admin account created", { by: me.email, newAdmin: email });
-  return { success: `${name} can now sign in.` };
-}
 
 export async function deleteAdminAction(id: string): Promise<UserFormState> {
   const me = await requireAdmin();

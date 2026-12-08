@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { AdminShell } from "@/components/admin/shell";
 import { envAdminInfo, requireAdmin } from "@/cms/auth";
 import { listAdmins } from "@/cms/store";
-import { AddAdminForm, ChangePasswordForm, RemoveAdminButton } from "./user-forms";
+import { ChangePasswordForm, RemoveAdminButton } from "./user-forms";
 
 export const metadata = { title: "Admin users" };
 
@@ -59,11 +59,7 @@ async function Users() {
         </table>
       </div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
-        <section className="rounded-2xl border border-line bg-white p-5 shadow-soft sm:p-6">
-          <h2 className="text-lg font-bold">Add an admin</h2>
-          <AddAdminForm />
-        </section>
+      <div className="mt-8 max-w-xl">
         <section className="rounded-2xl border border-line bg-white p-5 shadow-soft sm:p-6">
           <h2 className="text-lg font-bold">Change your password</h2>
           <ChangePasswordForm />

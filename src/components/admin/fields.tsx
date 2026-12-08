@@ -5,6 +5,7 @@ import { createContext, useContext, useId, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, ChevronDown, ImageUp, LoaderCircle, Plus, Trash2 } from "lucide-react";
 import { iconNames } from "@/cms/icons";
 import { CmsIcon } from "@/cms/cms-icon";
+import { hrefProblem } from "@/cms/href";
 import type { FieldSpec, ImageValue, LinkValue } from "@/cms/types";
 import { cn } from "@/lib/utils";
 
@@ -103,6 +104,11 @@ function Field({ spec, value, onChange, hidden, onHidden, path }: { spec: FieldS
           ) : (
             <input id={id} type="text" maxLength={spec.maxLength} value={v} placeholder={spec.placeholder} onChange={(e) => onChange(e.target.value)} className={inputCls} />
           )}
+          {spec.format === "href" && hrefProblem(v) && (
+            <p role="alert" className="mt-1 text-xs font-semibold text-red-600">
+              This link won&apos;t work. {hrefProblem(v)}.
+            </p>
+          )}
           {(spec.highlight || spec.help) && (
             <p className="mt-1 text-xs text-ink-soft">
               {spec.highlight && <>Wrap words in *asterisks* to show them in the blue highlight. </>}
@@ -144,13 +150,29 @@ function Field({ spec, value, onChange, hidden, onHidden, path }: { spec: FieldS
 
     case "link": {
       const v = (value as LinkValue) ?? { label: "", href: "" };
+      const problem = hrefProblem(v.href);
       return (
         <div className={dim}>
           <FieldLabel id={id} spec={spec} path={path} hidden={hidden} onHidden={onHidden} />
           <div className="grid gap-2 sm:grid-cols-2">
             <input id={id} type="text" aria-label={`${spec.label} text`} placeholder="Button / link text" maxLength={80} value={v.label} onChange={(e) => onChange({ ...v, label: e.target.value })} className={inputCls} />
-            <input type="text" aria-label={`${spec.label} address`} placeholder="/book-counselling or https://…" maxLength={300} value={v.href} onChange={(e) => onChange({ ...v, href: e.target.value })} className={inputCls} />
+            <input
+              type="text"
+              aria-label={`${spec.label} address`}
+              aria-invalid={problem ? true : undefined}
+              aria-describedby={problem ? `${id}-href-error` : undefined}
+              placeholder="/book-counselling or https://…"
+              maxLength={300}
+              value={v.href}
+              onChange={(e) => onChange({ ...v, href: e.target.value })}
+              className={cn(inputCls, problem && "border-red-400 focus:border-red-500 focus:ring-red-200")}
+            />
           </div>
+          {problem && (
+            <p id={`${id}-href-error`} role="alert" className="mt-1 text-xs font-semibold text-red-600">
+              This link won&apos;t work and the button would not show on the website. {problem}.
+            </p>
+          )}
         </div>
       );
     }

@@ -1,3 +1,4 @@
+import { hrefProblem, safeHref } from "./href";
 import { iconRegistry } from "./icons";
 import { getEntry, specFor, type PageEntry, type SettingsEntry } from "./schema";
 import type { FieldSpec, PageContent, Section, SettingsContent } from "./types";
@@ -10,20 +11,14 @@ import type { FieldSpec, PageContent, Section, SettingsContent } from "./types";
 
 const str = (v: unknown, max = 2000) => (typeof v === "string" ? v.replace(/\u0000/g, "").trim().slice(0, max) : "");
 
-export function safeHref(v: unknown): string {
-  const s = str(v, 500);
-  if (!s) return "";
-  if (s.startsWith("/") && !s.startsWith("//")) return s;
-  if (s.startsWith("#")) return s;
-  if (/^(https?:\/\/|mailto:|tel:)/i.test(s)) {
-    try {
-      const u = new URL(s);
-      return ["http:", "https:", "mailto:", "tel:"].includes(u.protocol) ? s : "";
-    } catch {
-      return "";
-    }
-  }
-  return "";
+export { safeHref };
+
+/** Invalid links found while cleaning, so a save can be refused instead of blanking them. */
+export type Problems = string[];
+
+function noteHref(problems: Problems | undefined, label: string, v: unknown) {
+  const p = hrefProblem(v);
+  if (p && problems) problems.push(`“${label}” link “${String(v).trim().slice(0, 60)}”: ${p}.`);
 }
 
 function safeHttps(v: unknown, max: number): string {
@@ -48,10 +43,11 @@ const safePosition = (v: unknown) => {
   return /^(center|top|bottom|left|right|\d{1,3}% \d{1,3}%)$/.test(s) ? s : "";
 };
 
-function formatText(spec: Extract<FieldSpec, { type: "text" | "textarea" }>, v: unknown): string {
+function formatText(spec: Extract<FieldSpec, { type: "text" | "textarea" }>, v: unknown, problems?: Problems): string {
   const max = spec.maxLength ?? (spec.type === "textarea" ? 2000 : 300);
   switch (spec.format) {
     case "href":
+      noteHref(problems, spec.label, v);
       return safeHref(v);
     case "https":
       return safeHttps(v, max);
@@ -88,7 +84,7 @@ function formatText(spec: Extract<FieldSpec, { type: "text" | "textarea" }>, v: 
   }
 }
 
-function cleanFields(fields: FieldSpec[], input: unknown): Record<string, unknown> {
+function cleanFields(fields: FieldSpec[], input: unknown, problems?: Problems): Record<string, unknown> {
   const src = (input && typeof input === "object" ? input : {}) as Record<string, unknown>;
   const out: Record<string, unknown> = {};
   for (const f of fields) {
@@ -96,7 +92,7 @@ function cleanFields(fields: FieldSpec[], input: unknown): Record<string, unknow
     switch (f.type) {
       case "text":
       case "textarea":
-        out[f.key] = formatText(f, v);
+        out[f.key] = formatText(f, v, problems);
         break;
       case "image": {
         const o = (v && typeof v === "object" ? v : {}) as Record<string, unknown>;
@@ -108,6 +104,7 @@ function cleanFields(fields: FieldSpec[], input: unknown): Record<string, unknow
         break;
       case "link": {
         const o = (v && typeof v === "object" ? v : {}) as Record<string, unknown>;
+        noteHref(problems, str(o.label, 80) || f.label, o.href);
         out[f.key] = { label: str(o.label, 80), href: safeHref(o.href) };
         break;
       }
@@ -117,14 +114,14 @@ function cleanFields(fields: FieldSpec[], input: unknown): Record<string, unknow
         else out[f.key] = f.options.some((o) => o.value === v) ? v : f.options[0]?.value;
         break;
       case "object":
-        out[f.key] = cleanFields(f.fields, v);
+        out[f.key] = cleanFields(f.fields, v, problems);
         break;
       case "list": {
         const arr = Array.isArray(v) ? v.slice(0, f.max ?? 50) : [];
         out[f.key] = arr.map((item, i) => {
           const o = (item && typeof item === "object" ? item : {}) as Record<string, unknown>;
           const id = typeof o._id === "string" && /^[\w-]{1,40}$/.test(o._id) ? o._id : `item-${i}-${Math.random().toString(36).slice(2, 8)}`;
-          return { _id: id, enabled: o.enabled !== false, ...cleanFields(f.fields, o) };
+          return { _id: id, enabled: o.enabled !== false, ...cleanFields(f.fields, o, problems) };
         });
         break;
       }
@@ -151,7 +148,7 @@ function cleanHidden(fields: FieldSpec[], hidden: unknown): string[] {
   return Array.isArray(hidden) ? [...new Set(hidden.filter((h): h is string => typeof h === "string" && allowed.has(h)))] : [];
 }
 
-export function sanitizePage(entry: PageEntry, input: unknown): PageContent {
+export function sanitizePage(entry: PageEntry, input: unknown, problems?: Problems): PageContent {
   const raw = (input && typeof input === "object" ? input : {}) as Record<string, unknown>;
   const list = Array.isArray(raw.sections) ? raw.sections.slice(0, 40) : [];
   const sections: Section[] = [];
@@ -169,7 +166,7 @@ export function sanitizePage(entry: PageEntry, input: unknown): PageContent {
       kind,
       enabled: o.enabled !== false,
       hidden: cleanHidden(spec.fields, o.hidden),
-      data: cleanFields(spec.fields, o.data),
+      data: cleanFields(spec.fields, o.data, problems),
     });
   }
   // The page's fixed header section (e.g. "hero", "homeHero") always exists, once, and stays first.
@@ -183,9 +180,9 @@ export function sanitizePage(entry: PageEntry, input: unknown): PageContent {
   return { version: 1, sections };
 }
 
-export function sanitizeSettings(entry: SettingsEntry, input: unknown): SettingsContent {
+export function sanitizeSettings(entry: SettingsEntry, input: unknown, problems?: Problems): SettingsContent {
   const raw = (input && typeof input === "object" ? input : {}) as Record<string, unknown>;
-  const data = cleanFields(entry.fields, raw.data);
+  const data = cleanFields(entry.fields, raw.data, problems);
   if (entry.key === "settings:destinations") uniqueSlugs(data.countries);
   if (entry.key === "settings:programmes") uniqueSlugs(data.list);
   if (entry.key === "settings:blog") uniqueSlugs(data.posts, "title", "post");
@@ -206,8 +203,8 @@ function uniqueSlugs(list: unknown, nameKey = "name", fallback = "country") {
   }
 }
 
-export function sanitizeFor(key: string, input: unknown) {
+export function sanitizeFor(key: string, input: unknown, problems?: Problems) {
   const entry = getEntry(key);
   if (!entry) throw new Error("Unknown content key");
-  return entry.type === "page" ? sanitizePage(entry, input) : sanitizeSettings(entry, input);
+  return entry.type === "page" ? sanitizePage(entry, input, problems) : sanitizeSettings(entry, input, problems);
 }

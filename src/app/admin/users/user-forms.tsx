@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useRef, useTransition } from "react";
 import { LoaderCircle, Trash2 } from "lucide-react";
-import { changePasswordAction, createAdminAction, deleteAdminAction, type UserFormState } from "../actions";
+import { changePasswordAction, deleteAdminAction, type UserFormState } from "../actions";
 import { inputCls } from "@/components/admin/fields";
 
 function Msg({ state }: { state: UserFormState }) {
@@ -28,28 +28,6 @@ function Submit({ pending, children }: { pending: boolean; children: React.React
     <button type="submit" disabled={pending} className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2 text-sm font-bold text-white hover:bg-primary-dark disabled:opacity-60">
       {pending && <LoaderCircle className="size-4 animate-spin" />} {children}
     </button>
-  );
-}
-
-export function AddAdminForm() {
-  const router = useRouter();
-  const form = useRef<HTMLFormElement>(null);
-  const [state, action, pending] = useActionState<UserFormState, FormData>(createAdminAction, {});
-  useEffect(() => {
-    if (state.success) {
-      form.current?.reset();
-      router.refresh();
-    }
-  }, [state, router]);
-  return (
-    <form ref={form} action={action} className="mt-4 space-y-4">
-      <Input id="new-name" name="name" label="Name" autoComplete="off" maxLength={80} />
-      <Input id="new-email" name="email" type="email" label="Email" autoComplete="off" />
-      <Input id="new-password" name="password" type="password" label="Temporary password" autoComplete="new-password" minLength={10} />
-      <p className="text-xs text-ink-soft">At least 10 characters with letters and numbers. Share it privately and ask them to change it after signing in.</p>
-      <Msg state={state} />
-      <Submit pending={pending}>Add admin</Submit>
-    </form>
   );
 }
 
